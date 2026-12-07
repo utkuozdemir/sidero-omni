@@ -322,6 +322,8 @@ func TestCheckOperation(t *testing.T) {
 		{name: "no grants", operation: authz.AuditLog, subject: authenticated(), code: codes.PermissionDenied},
 		{name: "role without the operation", operation: authz.AuditLog, subject: authenticated(on(authz.ClusterManager)), code: codes.PermissionDenied},
 		{name: "role with the operation", operation: authz.AuditLog, subject: authenticated(on(authz.AuditLogViewer))},
+		{name: "access manager does not view the internals", operation: authz.Internals, subject: authenticated(on(authz.AccessManager)), code: codes.PermissionDenied},
+		{name: "internals stay visible on a suspended instance", operation: authz.Internals, subject: suspended(on(authz.InternalsViewer))},
 		{
 			name: "cluster manager gets the diagnostics of its cluster", operation: authz.ClusterDiagnostics,
 			subject: authenticated(on(authz.ClusterManager, "a")), target: authz.Target{Cluster: "a"},

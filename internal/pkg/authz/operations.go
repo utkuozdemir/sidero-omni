@@ -25,7 +25,9 @@ const (
 	// KubernetesAccess is using the Kubernetes API of a cluster through Omni, e.g., with kubectl.
 	// The Kubernetes groups of the caller come from the grant which allows it, see Grant.KubernetesGroups.
 	KubernetesAccess Operation = "kubernetes-access"
+	// Internals is viewing how Omni works inside: the Internals pages of the UI, and the graph of the controllers in debug builds.
+	Internals Operation = "internals"
 )
 
 // readOnlyOperations are the operations which change nothing, so they stay allowed on a suspended instance.
-var readOnlyOperations = []Operation{AuditLog, ClusterDiagnostics}
+var readOnlyOperations = []Operation{AuditLog, ClusterDiagnostics, Internals}

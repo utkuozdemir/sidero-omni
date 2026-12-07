@@ -25,14 +25,14 @@ import (
 	"github.com/siderolabs/talos/pkg/machinery/proto"
 
 	"github.com/siderolabs/omni/client/api/omni/resources"
-	"github.com/siderolabs/omni/client/pkg/access/role"
-	"github.com/siderolabs/omni/internal/pkg/auth"
 	"github.com/siderolabs/omni/internal/pkg/auth/actor"
+	"github.com/siderolabs/omni/internal/pkg/authz"
+	"github.com/siderolabs/omni/internal/pkg/authz/grants"
 )
 
 func (s *ResourceServer) Controllers(ctx context.Context, _ *resources.ControllersRequest) (*resources.ControllersResponse, error) {
-	_, err := auth.CheckGRPC(ctx, auth.WithRole(role.Admin))
-	if err != nil {
+	// check that the caller can view the internals of Omni
+	if err := grants.CheckOperation(ctx, s.state, authz.Internals, authz.Target{}); err != nil {
 		return nil, err
 	}
 
@@ -61,8 +61,8 @@ func (s *ResourceServer) Controllers(ctx context.Context, _ *resources.Controlle
 }
 
 func (s *ResourceServer) DependencyGraph(ctx context.Context, req *resources.DependencyGraphRequest) (*resources.DependencyGraphResponse, error) {
-	_, err := auth.CheckGRPC(ctx, auth.WithRole(role.Admin))
-	if err != nil {
+	// check that the caller can view the internals of Omni
+	if err := grants.CheckOperation(ctx, s.state, authz.Internals, authz.Target{}); err != nil {
 		return nil, err
 	}
 

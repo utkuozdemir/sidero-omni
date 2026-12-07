@@ -91,6 +91,14 @@ var (
 		},
 	}
 
+	InternalsViewer = &Role{
+		Name:        "internals-viewer",
+		Description: "View how Omni works inside: the Internals pages of the UI and the graph of its controllers.",
+		Rules: []Rule{
+			{Operations: []Operation{Internals}},
+		},
+	}
+
 	AccessManager = &Role{
 		Name:        "access-manager",
 		Description: "Manage users, service accounts and their access, the infra providers and the credentials Omni stores.",
@@ -103,7 +111,7 @@ var (
 
 // Roles returns the built-in roles.
 func Roles() []*Role {
-	return []*Role{ClusterViewer, ClusterManager, KubernetesUser, WorkloadProxyUser, MachineViewer, MachineManager, AuditLogViewer, AccessManager}
+	return []*Role{ClusterViewer, ClusterManager, KubernetesUser, WorkloadProxyUser, MachineViewer, MachineManager, AuditLogViewer, InternalsViewer, AccessManager}
 }
 
 // allows reports whether a rule of the role grants the verb on the resource group.
@@ -136,7 +144,7 @@ func PresetRoles(preset Preset) []*Role {
 	case role.Operator:
 		return []*Role{ClusterViewer, ClusterManager, WorkloadProxyUser, KubernetesUser, MachineViewer, MachineManager}
 	case role.Admin:
-		return []*Role{ClusterViewer, ClusterManager, WorkloadProxyUser, KubernetesUser, MachineViewer, MachineManager, AuditLogViewer, AccessManager}
+		return []*Role{ClusterViewer, ClusterManager, WorkloadProxyUser, KubernetesUser, MachineViewer, MachineManager, AuditLogViewer, InternalsViewer, AccessManager}
 	case role.None, role.InfraProvider:
 		return nil
 	default:
